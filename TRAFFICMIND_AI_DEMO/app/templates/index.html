@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficMind AI | Smart Route Simulator</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">TRAFFICMIND <span>AI</span></div><div class="subbrand">SMART ROUTE & INCIDENT SIMULATOR</div></div>
+  <div class="status"><i></i> BẢN MÔ PHỎNG</div>
+</header>
+<main class="layout">
+  <aside class="panel">
+    <section class="section">
+      <div class="section-title"><b>01</b> HÀNH TRÌNH</div>
+      <label>Điểm xuất phát</label>
+      <div class="searchrow"><input id="originText" value="Bến Thành, Quận 1, TP. Hồ Chí Minh" placeholder="Nhập điểm A"><button id="searchOrigin" title="Tìm địa điểm">⌕</button></div>
+      <div id="originResults" class="suggestions"></div>
+      <button class="map-pick" id="pickOrigin">⊕ Chọn điểm A trực tiếp trên bản đồ</button>
+      <label>Điểm đến</label>
+      <div class="searchrow"><input id="destText" value="Sân bay Tân Sơn Nhất, TP. Hồ Chí Minh" placeholder="Nhập điểm B"><button id="searchDest" title="Tìm địa điểm">⌕</button></div>
+      <div id="destResults" class="suggestions"></div>
+      <button class="map-pick" id="pickDest">⊕ Chọn điểm B trực tiếp trên bản đồ</button>
+      <label>Phương tiện</label>
+      <select id="profile"><option value="motorbike">Xe máy</option><option value="car">Ô tô</option><option value="bus">Xe buýt</option><option value="train" disabled>Tàu hỏa (cần dữ liệu đường sắt)</option></select>
+      <button class="primary full" id="findRoute">TÌM ĐƯỜNG</button>
+      <div class="hint">Chọn kết quả địa điểm từ danh sách gợi ý để định tuyến chính xác.</div>
+    </section>
+    <section class="section">
+      <div class="section-title"><b>02</b> MÔ PHỎNG SỰ CỐ</div>
+      <label>Loại sự cố</label>
+      <select id="incidentType">
+        <option value="traffic">🚗 Kẹt xe</option><option value="accident">🚨 Tai nạn</option><option value="construction">🚧 Thi công</option>
+      </select>
+      <label>Mức độ ảnh hưởng</label>
+      <select id="severity"><option value="1">Nhẹ</option><option value="2" selected>Trung bình</option><option value="3">Nghiêm trọng</option></select>
+      <label>Bán kính ảnh hưởng</label>
+      <select id="radius"><option value="0.3">300 m</option><option value="0.5" selected>500 m</option><option value="1">1 km</option><option value="2">2 km</option></select>
+      <button class="secondary full" id="placeIncident">ĐẶT SỰ CỐ TRÊN BẢN ĐỒ</button>
+      <div class="hint">Hoặc bấm trực tiếp vào bản đồ sau khi bật chế độ đặt sự cố.</div>
+      <button class="danger full" id="recalculate">↻ TÌM ĐƯỜNG MỚI</button>
+      <div class="hint important">Hệ thống chỉ tính lại khi bạn nhấn nút trên. Thêm sự cố không tự đổi tuyến.</div>
+      <div id="incidentList" class="incident-list"><div class="empty">Chưa có sự cố mô phỏng.</div></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><b>03</b> SO SÁNH TUYẾN</div>
+      <div id="routeCards" class="route-cards"><div class="empty">Hãy tìm đường để xem các tuyến.</div></div>
+      <div class="legend"><span class="dot blue"></span> Tuyến đang chọn <span class="dot gray"></span> Tuyến khác <span class="dot red"></span> Sự cố</div>
+    </section>
+  </aside>
+  <section class="mapwrap">
+    <div id="map"></div>
+    <div class="mapnote">OpenStreetMap · Tuyến đường từ OSRM · Sự cố do người dùng mô phỏng</div>
+    <div id="toast" class="toast"></div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
